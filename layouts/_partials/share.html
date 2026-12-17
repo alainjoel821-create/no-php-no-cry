@@ -1,4 +1,4 @@
-{{- /*
+﻿{{- /*
   Share links (issue 220), from data/share.yaml. Static anchors built from this page's permalink and title; every value is percent-encoded (spaces as %20). No third-party script, no embed. The one script, /share.js (docs/pinned-script.md), un-hides the buttons: copy a link, and share to Mastodon or Lemmy, whose instance is per user, through the inline picker below the icons. With JavaScript off the buttons stay hidden and the permalink line above is the fallback (a link to select and copy). Pinterest, whose endpoint wants an image, is left out of a post with no front matter "image". See docs/share-links.md.
 */ -}}
 {{- $url := .Permalink -}}
@@ -13,7 +13,7 @@
 <div class="share panel" role="group" aria-label="Share this post">
   <span class="share-title meta" aria-hidden="true">Share</span>
   <ul class="share-list">
-    {{- range site.Data.share }}
+    {{- range hugo.Data.share }}
     {{- $t := .template }}
     {{- if or (eq .kind "intent") (eq .kind "mailto") }}
       {{- if and $t (or $image (not (strings.Contains $t "{image}"))) }}
